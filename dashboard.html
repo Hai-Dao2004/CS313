@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Satisfaction Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">CourseJoy</div>
+        <div>Dự đoán Mức độ hài lòng</div>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-menu-item active">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </a>
+        <a href="analytics.html" class="sidebar-menu-item">
+          <i class="fas fa-chart-bar"></i><span>Chất lượng dữ liệu</span>
+        </a>
+        <a href="courses.html" class="sidebar-menu-item">
+          <i class="fas fa-book"></i><span>Khóa học</span>
+        </a>
+        <a href="prediction.html" class="sidebar-menu-item">
+          <i class="fas fa-brain"></i><span>Mô hình dự đoán</span>
+        </a>
+        <a href="about.html" class="sidebar-menu-item">
+          <i class="fas fa-info-circle"></i><span>Giới thiệu</span>
+        </a>
+        <a href="index.html" class="sidebar-menu-item">
+          <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+        </a>
+      </div>
+      <img
+        class="user-icon"
+        alt="user-icon"
+        src="./images/user-icon-nav.png"
+        width="40px"
+        height="40px"
+      />
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header">
+        <div class="header-title">CourseJoy Dashboard</div>
+      </div>
+
+      <div class="content">
+        <div class="dashboard-container top">
+          <div class="left">
+            <div class="upper">
+              <div class="card">
+                <div class="card-title">
+                  <span>Tổng khóa học</span>
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <div class="metric-value" id="total-courses">-</div>
+                <div class="metric-text">Khóa học đang theo dõi</div>
+                <div class="trend-indicator">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span id="course-trend">Đang tải...</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">
+                  <span>Tổng học viên</span>
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="metric-value" id="total-students">-</div>
+                <div class="metric-text">Trong tất cả các khóa học</div>
+                <div class="trend-indicator">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span id="student-trend">Đang tải...</span>
+                </div>
+              </div>
+            </div>
+            <div class="upper">
+              <div class="card">
+                <div class="card-title">
+                  <span>Điểm bài tập trung bình</span>
+                  <i class="fas fa-pen"></i>
+                </div>
+                <div class="metric-value" id="avg-exercise-score">-</div>
+                <div class="metric-text">Trung bình theo từng sinh viên</div>
+                <div class="trend-indicator">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span id="ex-score-trend">Đang tải...</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">
+                  <span>Tỉ lệ hài lòng trung bình</span>
+                  <i class="fas fa-smile"></i>
+                </div>
+                <div class="metric-value" id="avg-satisfaction">-</div>
+                <div class="metric-text">Dựa trên hành vi học viên</div>
+                <div class="trend-indicator">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span id="satisfaction-trend">Đang tải...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Yếu tố tác động sự hài lòng</div>
+                <i class="fas fa-gears"></i>
+              </div>
+              <div class="card-content">
+                <div class="chart-wrapper">
+                  <canvas id="satisfaction-factors-chart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Top 5 khóa học hài lòng thấp</div>
+                <i class="fas fa-triangle-exclamation"></i>
+              </div>
+              <div class="card-content">
+                <div
+                  id="low-satisfaction-courses"
+                  class="low-satisfaction-courses"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="dashboard-container bottom">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Phân bố điểm hài lòng</div>
+            </div>
+            <div class="card-content">
+              <div class="chart-wrapper">
+                <canvas id="satisfaction-chart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Điểm hài lòng theo từng tuần</div>
+            </div>
+            <div class="card-content">
+              <div class="chart-wrapper">
+                <canvas id="factors-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script-dashboard.js"></script>
+  </body>
+</html>

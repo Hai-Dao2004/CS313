@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mô hình dự đoán - CourseJoy Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="prediction.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">CourseJoy</div>
+        <div>Dự đoán Mức độ hài lòng</div>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-menu-item">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </a>
+        <a href="analytics.html" class="sidebar-menu-item">
+          <i class="fas fa-chart-bar"></i><span>Chất lượng dữ liệu</span>
+        </a>
+        <a href="courses.html" class="sidebar-menu-item">
+          <i class="fas fa-book"></i><span>Khóa học</span>
+        </a>
+        <a href="prediction.html" class="sidebar-menu-item active">
+          <i class="fas fa-brain"></i><span>Mô hình dự đoán</span>
+        </a>
+        <a href="about.html" class="sidebar-menu-item">
+          <i class="fas fa-info-circle"></i><span>Giới thiệu</span>
+        </a>
+        <a href="index.html" class="sidebar-menu-item">
+          <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+        </a>
+      </div>
+      <div class="user-icon">
+        <i class="fas fa-user"></i>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header">
+        <div class="header-title">Mô hình dự đoán mức độ hài lòng</div>
+      </div>
+
+      <div class="content">
+        <!-- Model Introduction -->
+        <div class="model-intro">
+          <h2><i class="fas fa-brain"></i> Giới thiệu mô hình</h2>
+          <p>
+            Mô hình Random Forest được huấn luyện từ dữ liệu thực tế của học viên bao
+            gồm thông tin cá nhân, kết quả bài tập hàng tuần, điểm cảm xúc, tỷ
+            lệ hoàn thành và các yếu tố khóa học. Mô hình này giúp dự đoán chính
+            xác mức độ hài lòng của học viên, hỗ trợ việc cải thiện chất lượng
+            giảng dạy và trải nghiệm học tập.
+          </p>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fas fa-chart-line"></i>
+              Hiệu suất mô hình
+            </div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-value" id="rmse-score">0.0075</div>
+              <div class="metric-label">RMSE</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value" id="r2-score">0.9979</div>
+              <div class="metric-label">R² Score</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value" id="mae-score">0.0038</div>
+              <div class="metric-label">MAE</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value" id="mape-score">1.68%</div>
+              <div class="metric-label">MAPE</div>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="actual-vs-predicted-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Model Predictions Full Width -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fas fa-magic"></i>
+              Dự đoán thử nghiệm
+            </div>
+          </div>
+          
+          <div class="prediction-container">
+            <form class="prediction-form" id="prediction-form">
+              <div class="form-sections">
+                <!-- Personal Info Section -->
+                <div class="form-section">
+                  <div class="section-title">
+                    <i class="fas fa-user"></i>
+                    Thông tin cá nhân
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="gender_user">Giới tính:</label>
+                      <select id="gender_user" required>
+                        <option value="0">Không xác định</option>
+                        <option value="1" selected>Nam</option>
+                        <option value="2">Nữ</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="rank_school_user">Xếp hạng trường (nếu có):</label>
+                      <input
+                        type="number"
+                        id="rank_school_user"
+                        min="1"
+                        max="1000"
+                        step="1"
+                        placeholder="VD: 100"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Course Info Section -->
+                <div class="form-section">
+                  <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Thông tin khóa học
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="rank_school_course">Xếp hạng khóa học:</label>
+                      <select id="rank_school_course" required>
+                        <option value="1" selected>Hạng 1 (Cao nhất)</option>
+                        <option value="2">Hạng 2</option>
+                        <option value="3">Hạng 3</option>
+                        <option value="4">Hạng 4</option>
+                        <option value="5">Hạng 5</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="resource_course">Tài nguyên khóa học (0-100):</label>
+                      <input
+                        type="number"
+                        id="resource_course"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="50"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="total_teacher_title_level">Trình độ giảng viên (0-50):</label>
+                      <input
+                        type="number"
+                        id="total_teacher_title_level"
+                        min="0"
+                        max="50"
+                        step="1"
+                        value="20"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sentiment Scores Section -->
+                <div class="form-section">
+                  <div class="section-title">
+                    <i class="fas fa-smile"></i>
+                    Điểm cảm xúc hàng tuần
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="avg_sentiment_score_week1">Tuần 1 (0.0-1.0):</label>
+                      <input
+                        type="number"
+                        id="avg_sentiment_score_week1"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="avg_sentiment_score_week2">Tuần 2 (0.0-1.0):</label>
+                      <input
+                        type="number"
+                        id="avg_sentiment_score_week2"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="avg_sentiment_score_week3">Tuần 3 (0.0-1.0):</label>
+                      <input
+                        type="number"
+                        id="avg_sentiment_score_week3"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="avg_sentiment_score_week4">Tuần 4 (0.0-1.0):</label>
+                      <input
+                        type="number"
+                        id="avg_sentiment_score_week4"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Exercise Scores Section -->
+                <div class="form-section">
+                  <div class="section-title">
+                    <i class="fas fa-pencil-alt"></i>
+                    Điểm bài tập hàng tuần
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="ex_score_week1">Tuần 1 (0-100):</label>
+                      <input
+                        type="number"
+                        id="ex_score_week1"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value="60"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="ex_score_week2">Tuần 2 (0-100):</label>
+                      <input
+                        type="number"
+                        id="ex_score_week2"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value="60"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="ex_score_week3">Tuần 3 (0-100):</label>
+                      <input
+                        type="number"
+                        id="ex_score_week3"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value="60"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="ex_score_week4">Tuần 4 (0-100):</label>
+                      <input
+                        type="number"
+                        id="ex_score_week4"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value="60"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="predict-btn" id="predict-btn">
+                <i class="fas fa-calculator"></i> Dự đoán mức độ hài lòng
+              </button>
+            </form>
+
+            <div class="prediction-result" id="prediction-result">
+              <div class="result-score" id="result-score"></div>
+              <div class="result-text" id="result-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fas fa-lightbulb"></i>
+              Gợi ý cải thiện sự hài lòng
+            </div>
+          </div>
+          <div class="suggestions">
+            <h3>Các yếu tố quan trọng cần chú ý:</h3>
+            <ul>
+              <li>
+                <i class="fas fa-heart"></i> Duy trì điểm cảm xúc tích cực
+                (>0.7) giúp tăng 35% mức độ hài lòng
+              </li>
+              <li>
+                <i class="fas fa-clipboard-check"></i> Điểm bài tập ổn định hàng
+                tuần ảnh hưởng 28% đến satisfaction
+              </li>
+              <li>
+                <i class="fas fa-percentage"></i> Tỷ lệ hoàn thành cao (>0.8)
+                cải thiện 22% trải nghiệm học tập
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-teacher"></i> Giảng viên có trình độ
+                cao tăng 15% sự hài lòng của học viên
+              </li>
+              <li>
+                <i class="fas fa-school"></i> Xếp hạng trường và khóa học có tác
+                động tích cực đến kết quả
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script-prediction.js"></script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Satisfaction Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <link rel="stylesheet" href="about.css"/>
+</head>
+<body>
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">CourseJoy</div>
+    <div>Dự đoán Mức độ hài lòng</div>
+  </div>
+  <div class="sidebar-menu">
+    <a href="dashboard.html" class="sidebar-menu-item">
+      <i class="fas fa-th-large"></i><span>Dashboard</span>
+    </a>
+    <a href="analytics.html" class="sidebar-menu-item">
+      <i class="fas fa-chart-bar"></i><span>Chất lượng dữ liệu</span>
+    </a>
+    <a href="courses.html" class="sidebar-menu-item">
+      <i class="fas fa-book"></i><span>Khóa học</span>
+    </a>
+    <a href="prediction.html" class="sidebar-menu-item">
+      <i class="fas fa-brain"></i><span>Mô hình dự đoán</span>
+    </a>
+    <a href="about.html" class="sidebar-menu-item active">
+      <i class="fas fa-info-circle"></i><span>Giới thiệu</span>
+    </a>
+    <a href="index.html" class="sidebar-menu-item">
+      <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+    </a>
+  </div>
+  <img
+    class="user-icon"
+    alt="user-icon"
+    src="./images/user-icon-nav.png"
+    width="40px"
+    height="40px"
+  />
+</div>
+
+
+  <main class="main-content">
+    <section class="content">
+      <h1>Giới thiệu</h1>
+  
+      <!-- About System -->
+      <div class="quality-card">
+        <h2>CourseJoy</h2>
+
+        <h3>1. Mục đích hệ thống</h3>
+        <p>
+          “<strong>CourseJoy</strong>” là một hệ thống web giúp <strong>dự đoán mức độ hài lòng</strong> của sinh viên đối với các khóa học, thông qua các mô hình học máy và phân tích dữ liệu. Mục tiêu là hỗ trợ giảng viên và nhà quản lý đưa ra quyết định cải thiện chất lượng giảng dạy và trải nghiệm học tập.
+        </p>
+
+        <h3>2. Vấn đề cần giải quyết</h3>
+        <p>
+          Việc đánh giá sự hài lòng thường diễn ra sau khi khóa học kết thúc, gây ra độ trễ trong cải thiện chất lượng. Hệ thống này cho phép <strong>dự đoán sớm</strong> sự hài lòng dựa trên dữ liệu thu thập trong quá trình học, nhằm can thiệp kịp thời và tăng hiệu quả học tập.
+        </p>
+
+        <h3>3. Tính năng chính</h3>
+        <ul>
+          <li>Trang tổng quan (Dashboard) hiển thị dữ liệu trực quan</li>
+          <li>Phân tích và kiểm tra chất lượng dữ liệu</li>
+          <li>Quản lý thông tin khóa học, sinh viên và kết quả</li>
+          <li>Nhập dữ liệu và <strong>dự đoán mức độ hài lòng</strong></li>
+        </ul>
+
+        <h3>4. Ứng dụng thực tiễn</h3>
+        <ul>
+          <li><strong>Giảng viên:</strong> Theo dõi phản hồi sinh viên, cải tiến giảng dạy</li>
+          <li><strong>Nhà trường:</strong> Quản lý chất lượng khóa học, phân tích xu hướng</li>
+          <li><strong>Sinh viên:</strong> Cải thiện trải nghiệm học tập thông qua phản hồi gián tiếp</li>
+        </ul>
+
+        <h3>5. Nhóm phát triển</h3>
+        <p><strong>Giảng viên hướng dẫn:</strong> Nguyễn Thị Anh Thư</p>
+        <p><strong>Thành viên:</strong> Hồng Phúc Hải, Đinh Tuệ Đức, Đào Minh Hải, Nguyễn Văn Giáp, Phạm Hồng Đăng, Lương Văn Duy, Võ Quốc Thịnh</p>
+      </div>
+
+      <!-- About MOOC CubeX-->
+      <div class="quality-card">
+        <h2>MOOC-CubeX</h2>
+
+        <h3>1. Giới thiệu</h3>
+        <p>
+          <strong>MOOC-CubeX</strong> là một tập dữ liệu quy mô lớn được xây dựng từ nền tảng học trực tuyến <strong>Chinese University MOOC (CUMOOC)</strong>. Dataset này được thiết kế để phục vụ nghiên cứu và phát triển các hệ thống học tập thông minh, đặc biệt là trong các lĩnh vực như <em>student modeling, course recommendation, learning analytics</em> và <em>predictive modeling</em>.
+        </p>
+
+        <h3>2. Quy mô dữ liệu</h3>
+        <ul>
+          <li>60 triệu bản ghi tương tác học tập</li>
+          <li>1.3 triệu sinh viên</li>
+          <li>7.4 nghìn khóa học</li>
+          <li>Gồm nhiều loại tương tác: video view, quiz, forum, assignment, exam, rating,...</li>
+        </ul>
+
+        <h3>3. Đặc điểm nổi bật</h3>
+        <ul>
+          <li>Tái hiện toàn bộ hành trình học tập của sinh viên</li>
+          <li>Gồm nhiều metadata về sinh viên, khóa học, nội dung bài giảng</li>
+          <li>Hỗ trợ nghiên cứu <strong>time-series behavior</strong> và <strong>student engagement</strong></li>
+        </ul>
+
+        <h3>4. Ứng dụng trong CourseJoy</h3>
+        <p>
+          Trong hệ thống <strong>CourseJoy</strong>, MOOC-CubeX đóng vai trò là tập dữ liệu nền tảng để huấn luyện và đánh giá các mô hình dự đoán mức độ hài lòng. Dữ liệu từ MOOC-CubeX giúp mô hình học được các đặc điểm hành vi học tập liên quan đến sự hài lòng và hiệu suất học tập.
+        </p>
+
+        <h3>5. Tham khảo</h3>
+        <p>
+          Li, Ziyun, et al. "<strong>MOOC-CubeX</strong>: A Large-Scale and Fine-Grained Dataset for Data-Driven Online Education." <em>Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM 2022)</em>.
+        </p>
+      </div>
+
+      <!-- About Dataset -->
+      <div class="quality-card">
+        <h2>Dataset mô phỏng từ MOOC-CubeX</h2>
+
+        <h3>1. Mô tả</h3>
+        <p>
+          Dataset được sử dụng trong hệ thống <strong>CourseJoy</strong> là tập dữ liệu mô phỏng từ MOOC-CubeX, bao gồm thông tin về người học, khóa học và các tương tác học tập trong 4 tuần đầu. Mục tiêu là cung cấp dữ liệu đầu vào để huấn luyện mô hình dự đoán <strong>mức độ hài lòng của sinh viên</strong>.
+        </p>
+
+        <h3>2. Một số trường dữ liệu chính</h3>
+        <ul>
+          <li><strong>user_id</strong>: Mã định danh sinh viên</li>
+          <li><strong>course_id</strong>: Mã định danh khóa học</li>
+          <li><strong>gender_user</strong>: Giới tính người học (0 = nữ, 1 = nam, 2 = khác/không rõ)</li>
+          <li><strong>rank_school_user</strong>: Thứ hạng của trường sinh viên theo học</li>
+          <li><strong>resource_course</strong>: Số lượng tài nguyên học tập của khóa học</li>
+          <li><strong>total_teacher_title_level</strong>: Tổng cấp bậc học hàm/học vị của đội ngũ giảng viên</li>
+          <li><strong>avg_sentiment_score_week1-4</strong>: Điểm cảm xúc trung bình qua 4 tuần học đầu tiên</li>
+          <li><strong>ex_score_week1-4</strong>: Điểm bài tập của sinh viên qua 4 tuần</li>
+          <li><strong>scaled_completion</strong>: Tỷ lệ hoàn thành khóa học (chuẩn hóa)</li>
+          <li><strong>scaled_sentiment</strong>: Điểm cảm xúc tổng thể (chuẩn hóa)</li>
+          <li><strong>scaled_ex_score</strong>: Trung bình điểm bài tập (chuẩn hóa)</li>
+          <li><strong>satisfaction_score</strong>: Mức độ hài lòng mục tiêu (giá trị cần dự đoán)</li>
+        </ul>
+
+        <h3>3. Đặc điểm</h3>
+        <ul>
+          <li>Dữ liệu đã được tiền xử lý, chuẩn hóa và trích xuất đặc trưng</li>
+          <li>Phản ánh hành vi học tập theo thời gian và cảm xúc của sinh viên</li>
+          <li>Phù hợp để huấn luyện các mô hình học máy như XGBoost, Random Forest, v.v.</li>
+        </ul>
+
+        <h3>4. Mục đích sử dụng</h3>
+        <p>
+          Tập dữ liệu này là nền tảng để huấn luyện mô hình dự đoán mức độ hài lòng dựa trên hành vi và cảm xúc của sinh viên, từ đó hỗ trợ nhà trường và giảng viên nâng cao chất lượng giảng dạy.
+        </p>
+      </div>
+
+  </main>
+
+  <script src="script-about.js"></script>
+</body>
+</html>

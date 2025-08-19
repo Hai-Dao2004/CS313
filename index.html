@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to CourseJoy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+  <div class="landing-page">
+    <!-- Left Intro Section -->
+    <div class="intro-section">
+      <h1>Welcome to CourseJoy</h1>
+      <p>
+        Discover <strong>CourseJoy</strong>, a smart platform that predicts student satisfaction in online courses using advanced machine learning. By analyzing real-time data, CourseJoy empowers instructors to improve teaching and enhances learning experiences for students.
+      </p>
+      <a href="#highlights" class="explore-btn">Khám phá</a>
+    </div>
+
+    <!-- Right Login Section -->
+    <div class="login-container">
+      <h2>Login to CourseJoy</h2>
+      <form class="login-form" id="login-form">
+        <div class="form-group">
+          <label for="username"><i class="fas fa-user"></i> Username</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+        <button type="button" class="register-btn" id="register-btn">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Highlights Section -->
+  <section class="highlights-section" id="highlights">
+    <h2>Why Choose CourseJoy?</h2>
+    <div class="highlights-container">
+      <div class="highlight-card">
+        <i class="fas fa-th-large"></i>
+        <h3>Powerful Features</h3>
+        <p>Interactive dashboards, course management, data analytics, and accurate satisfaction predictions at your fingertips.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-database"></i>
+        <h3>MOOC-CubeX Dataset</h3>
+        <p>Powered by a massive dataset with 60M+ interactions from 1.3M students across 7.4K online courses.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-check-circle"></i>
+        <h3>Reliable Data</h3>
+        <p>Ensures accurate predictions with high-quality data, checked for completeness and consistency.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-users"></i>
+        <h3>Who Benefits?</h3>
+        <p>Instructors refine teaching, schools boost course quality, and students enjoy better learning experiences.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Expert-Backed</h3>
+        <p>Developed under the guidance of Nguyễn Thị Anh Thư with a dedicated team of innovators.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works-section">
+    <h2>How CourseJoy Works</h2>
+    <div class="how-it-works-container">
+      <div class="highlight-card">
+        <i class="fas fa-brain"></i>
+        <h3>Predict Satisfaction</h3>
+        <p>Uses real-time student data (e.g., quiz scores, engagement) to predict satisfaction early, enabling timely improvements.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-chart-line"></i>
+        <h3>Data-Driven Insights</h3>
+        <p>Leverages MOOC-CubeX to analyze learning behaviors, ensuring robust and reliable predictions.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Quality Assurance</h3>
+        <p>Validates data for completeness and consistency to deliver trustworthy results for educators.</p>
+      </div>
+    </div>
+    <a href="prediction.html" class="explore-btn">See How It Works</a>
+  </section>
+
+  <!-- Meet the Team Section -->
+  <section class="team-section">
+    <h2>Meet the Team</h2>
+    <div class="team-container">
+      <div class="highlight-card">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <h3>Nguyễn Thị Anh Thư</h3>
+        <p>Academic Advisor guiding the project with expertise in education and data science.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-code"></i>
+        <h3>Hồng Phúc Hải</h3>
+        <p>Leads frontend development, crafting a seamless and intuitive user interface.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-brain"></i>
+        <h3>Đinh Tuệ Đức</h3>
+        <p>Develops machine learning models to predict student satisfaction accurately.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-database"></i>
+        <h3>Đào Minh Hải</h3>
+        <p>Manages data processing and integration of the MOOC-CubeX dataset.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-chart-bar"></i>
+        <h3>Nguyễn Văn Giáp</h3>
+        <p>Focuses on data analytics to uncover insights from student interactions.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-paint-brush"></i>
+        <h3>Phạm Hồng Đăng</h3>
+        <p>Designs engaging visuals and ensures a polished user experience.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-server"></i>
+        <h3>Lương Văn Duy</h3>
+        <p>Handles backend systems to ensure smooth and secure operations.</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-cogs"></i>
+        <h3>Võ Quốc Thịnh</h3>
+        <p>Optimizes system performance and integrates advanced features.</p>
+      </div>
+    </div>
+    <a href="about.html" class="explore-btn">Learn More About Us</a>
+  </section>
+
+  <script src="script-index.js"></script>
+</body>
+</html>

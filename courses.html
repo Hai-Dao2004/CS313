@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Satisfaction - Courses</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <link rel="stylesheet" href="courses.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">CourseJoy</div>
+        <div>Dự đoán Mức độ hài lòng</div>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-menu-item">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </a>
+        <a href="analytics.html" class="sidebar-menu-item">
+          <i class="fas fa-chart-bar"></i><span>Chất lượng dữ liệu</span>
+        </a>
+        <a href="courses.html" class="sidebar-menu-item active">
+          <i class="fas fa-book"></i><span>Khóa học</span>
+        </a>
+        <a href="prediction.html" class="sidebar-menu-item">
+          <i class="fas fa-brain"></i><span>Mô hình dự đoán</span>
+        </a>
+        <a href="about.html" class="sidebar-menu-item">
+          <i class="fas fa-info-circle"></i><span>Giới thiệu</span>
+        </a>
+        <a href="index.html" class="sidebar-menu-item">
+          <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+        </a>
+      </div>
+      <img
+        class="user-icon"
+        alt="user-icon"
+        src="./images/user-icon-nav.png"
+        width="40px"
+        height="40px"
+      />
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+      <!-- Content -->
+      <div class="content">
+        <div class="page-title">
+          <h1>Phân tích khóa học</h1>
+          <span id="total-courses" class="badge badge-primary">0 khóa học</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+          <h2>Bộ lọc</h2>
+          <div class="filters-grid">
+            <div class="filter-item">
+              <label for="course-filter">Khóa học</label>
+              <select id="course-filter">
+                <option value="">Tất cả khóa học</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="week-filter">Tuần học</label>
+              <select id="week-filter">
+                <option value="">Tất cả các tuần</option>
+                <option value="1">Tuần 1</option>
+                <option value="2">Tuần 2</option>
+                <option value="3">Tuần 3</option>
+                <option value="4">Tuần 4</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="gender-filter">Giới tính</label>
+              <select id="gender-filter">
+                <option value="">Tất cả</option>
+                <option value="0">Nam</option>
+                <option value="1">Nữ</option>
+                <option value="2">Khác</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="rank-school-filter">Xếp hạng trường</label>
+              <select id="rank-school-filter">
+                <option value="">Tất cả</option>
+                <option value="1">Top 10</option>
+                <option value="2">Top 100</option>
+                <option value="3">Top 500</option>
+                <option value="4">Trên 500</option>
+              </select>
+            </div>
+            <div class="filter-item button-center">
+              <button id="apply-filters" class="apply-filters">
+                Áp dụng bộ lọc
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overview Cards -->
+        <div class="grid-container">
+          <div class="card">
+            <div class="card-title">
+              <span>Mức độ hài lòng trung bình</span>
+              <i class="fas fa-smile"></i>
+            </div>
+            <div class="metric-value" id="avg-satisfaction">0.0</div>
+            <div class="metric-text">Trên thang điểm từ 0 đến 1</div>
+            <div class="satisfaction-level">
+              <div
+                class="satisfaction-fill"
+                id="satisfaction-fill"
+                style="width: 0%"
+              ></div>
+            </div>
+            <div class="legend">
+              <span>Thấp</span>
+              <span>Trung bình</span>
+              <span>Cao</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Cảm xúc trung bình</span>
+              <i class="fas fa-heart"></i>
+            </div>
+            <div class="metric-value" id="avg-sentiment">0.0</div>
+            <div class="metric-text">Dựa trên phân tích cảm xúc</div>
+            <div class="trend-indicator">
+              <i class="fas fa-arrow-up trend-up"></i>
+              <span id="sentiment-trend">+0% so với tuần trước</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Điểm bài tập trung bình</span>
+              <i class="fas fa-tasks"></i>
+            </div>
+            <div class="metric-value" id="avg-ex-score">0.0</div>
+            <div class="metric-text">Trên thang điểm từ 0 đến 100</div>
+            <div class="trend-indicator">
+              <i class="fas fa-arrow-down trend-down"></i>
+              <span id="ex-score-trend">-0% so với tuần trước</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Tỷ lệ hoàn thành</span>
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="metric-value" id="avg-completion">0%</div>
+            <div class="metric-text">Sinh viên hoàn thành khóa học</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid-container charts">
+          <div class="card">
+            <div class="card-title">
+              <span>Xu hướng cảm xúc theo tuần</span>
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="chart-container">
+              <canvas id="sentiment-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Xu hướng điểm bài tập theo tuần</span>
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="chart-container">
+              <canvas id="ex-score-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>Chi tiết khóa học</span>
+            <i class="fas fa-table"></i>
+          </div>
+          <table class="stat-table" id="course-table">
+            <thead>
+              <tr>
+                <th>Mã khóa học</th>
+                <th>Nguồn tài liệu</th>
+                <th>Giáo viên (Cấp độ)</th>
+                <th>Cảm xúc T1</th>
+                <th>Cảm xúc T2</th>
+                <th>Cảm xúc T3</th>
+                <th>Cảm xúc T4</th>
+                <th>Mức độ hài lòng</th>
+              </tr>
+            </thead>
+            <tbody id="course-table-body">
+              <!-- Data will be populated here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="script-courses.js"></script>
+  </body>
+</html>

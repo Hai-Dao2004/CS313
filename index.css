@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  overflow: auto;
+}
+
+.landing-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+/* Phần giới thiệu nằm bên trái */
+.intro-section {
+  width: 60%;
+  height: 100%;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+}
+
+.intro-section h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.intro-section p {
+  font-size: 18px;
+  max-width: 500px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.explore-btn {
+  background-color: white;
+  color: #4facfe;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  width: fit-content;
+}
+
+.explore-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.bg-image {
+  position: absolute;
+  top: 50%;
+  left: 30px;
+  transform: translateY(-50%);
+  width: 900px;
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Đảm bảo nội dung nổi lên trên */
+.intro-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Login nhỏ, nằm ở góc phải */
+.login-container {
+  position: absolute;
+  right: 160px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+/* Tiêu đề login */
+.login-container h2 {
+  margin-bottom: 24px;
+  color: #333;
+  font-size: 22px;
+}
+
+/* Nhóm nhập liệu */
+.login-form .form-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+.login-form input:focus {
+  border-color: #4facfe;
+  outline: none;
+}
+
+/* Nút */
+.login-btn,
+.register-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-btn {
+  background-color: #4facfe;
+  color: white;
+}
+
+.login-btn:hover {
+  background-color: #00c6ff;
+}
+
+.register-btn {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.register-btn:hover {
+  background-color: #d5d5d5;
+}
+
+/* Highlights Section */
+.highlights-section {
+  padding: 60px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.highlights-section h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.highlights-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.highlight-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.highlight-card i {
+  font-size: 2.5rem;
+  color: #4facfe;
+  margin-bottom: 15px;
+}
+
+.highlight-card h3 {
+  font-size: 1.4rem;
+  margin: 10px 0;
+  color: #333;
+}
+
+.highlight-card p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* How It Works Section */
+.how-it-works-section {
+  padding: 60px 20px;
+  background: #f5f5f5;
+  text-align: center;
+}
+
+.how-it-works-section h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.how-it-works-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 30px;
+}
+
+.how-it-works-section .explore-btn {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+/* Meet the Team Section */
+.team-section {
+  padding: 60px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.team-section h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.team-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 30px;
+}
+
+.team-section .explore-btn {
+  display: inline-block;
+  margin-top: 20px;
+}

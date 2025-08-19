@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Satisfaction Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <link rel="stylesheet" href="analytics.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">CourseJoy</div>
+        <div>Dự đoán Mức độ hài lòng</div>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-menu-item">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </a>
+        <a href="analytics.html" class="sidebar-menu-item active">
+          <i class="fas fa-chart-bar"></i><span>Chất lượng dữ liệu</span>
+        </a>
+        <a href="courses.html" class="sidebar-menu-item">
+          <i class="fas fa-book"></i><span>Khóa học</span>
+        </a>
+        <a href="prediction.html" class="sidebar-menu-item">
+          <i class="fas fa-brain"></i><span>Mô hình dự đoán</span>
+        </a>
+        <a href="about.html" class="sidebar-menu-item">
+          <i class="fas fa-info-circle"></i><span>Giới thiệu</span>
+        </a>
+        <a href="index.html" class="sidebar-menu-item">
+          <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+        </a>
+      </div>
+      <img
+        class="user-icon"
+        alt="user-icon"
+        src="./images/user-icon-nav.png"
+        width="40px"
+        height="40px"
+      />
+    </div>
+
+    <main class="main-content">
+      <section class="content">
+        <h1>Chất lượng dữ liệu</h1>
+
+        <h2>🔍 Hard Dimensions</h2>
+
+        <!-- Completeness -->
+        <div class="quality-card">
+          <h3>1. Completeness</h3>
+          <p>
+            <strong>Định nghĩa:</strong> Tính đầy đủ
+            (<strong>Completeness</strong>) thể hiện mức độ dữ liệu có
+            <strong>đầy đủ</strong> tất cả các thông tin cần thiết hay không.
+            Một tập dữ liệu được coi là <strong>đầy đủ</strong> nếu không có giá
+            trị nào bị thiếu hoặc thiếu sót không ảnh hưởng đến mục đích sử
+            dụng.
+          </p>
+
+          <p><strong>Công thức:</strong></p>
+          <ul>
+            <li>
+              <strong>Completeness theo Object:</strong> Tỷ lệ giá trị không bị
+              thiếu trên từng object.
+              <div class="math">
+                $$\text{Completeness}(O) = \left( \frac{\text{Number of
+                non-missing attributes}}{\text{Total number of attributes}}
+                \right) \times 100\%$$
+              </div>
+            </li>
+            <li>
+              <strong>Completeness toàn bộ dataset:</strong> Trung bình của tất
+              cả các object.
+              <div class="math">
+                $$\text{Completeness} = \frac{1}{m} \sum_{i=1}^{m}
+                \text{Completeness}(O_i)$$
+              </div>
+            </li>
+          </ul>
+
+          <p><strong>Kết quả:</strong></p>
+          <ul>
+            <li>Completeness theo Object</li>
+            <li>Completeness theo toàn bộ dataset</li>
+          </ul>
+        </div>
+
+        <!-- Consistency -->
+        <div class="quality-card">
+          <h3>2. Consistency</h3>
+          <p>
+            <strong>Định nghĩa:</strong> Tính nhất quán của dữ liệu (<strong
+              >Data Consistency</strong
+            >) đề cập đến mức độ dữ liệu liên kết chặt chẽ và đồng nhất trong
+            cùng một tập dữ liệu hoặc giữa các tập dữ liệu khác nhau. Một tập dữ
+            liệu <strong>nhất quán</strong> đảm bảo rằng:
+          </p>
+          <p>
+            - Dữ liệu không bị trùng lặp hoặc xung đột với các tập dữ liệu khác.
+          </p>
+          <p>
+            - Dữ liệu phải tuân theo các quy tắc hoặc ràng buộc logic đã đặt ra.
+          </p>
+          <p>- Không có mâu thuẫn giữa các giá trị dữ liệu.</p>
+
+          <p><strong>Công thức:</strong></p>
+          <ul>
+            <li>
+              <strong>Consistency theo Object:</strong> Là tỷ lệ giữa số lượng
+              điều kiện hợp lệ trong object và tổng số điều kiện cần kiểm tra.
+              <br />Các loại kiểm tra tính hợp lệ cơ bản: <br />- Miền giá trị
+              (<strong>Domain Range</strong>): Giá trị nằm trong một khoảng nhất
+              định. <br />- Dữ liệu không rỗng (<strong>Non-null</strong>):
+              Không được để trống. <br />- Loại dữ liệu (<strong
+                >Data Type</strong
+              >): Phải thuộc kiểu dữ liệu nhất định. <br />- Ràng buộc logic
+              (<strong>Logical Constraint</strong>): Giá trị phải thỏa mãn một
+              điều kiện logic. <br />- Tính duy nhất
+              (<strong>Uniqueness</strong>): Giá trị không trùng lặp trong tập
+              dữ liệu. <br />- Tính ngoại khóa (<strong
+                >Foreign Key Integrity</strong
+              >): Giá trị tồn tại trong một danh sách hợp lệ.
+
+              <div class="math">
+                $$\text{Consistency}(O) = \left( \frac{\text{Number of valid
+                constraints}}{\text{Total number of constraints}} \right) \times
+                100\%$$
+              </div>
+            </li>
+            <li>
+              <strong>Consistency toàn bộ dataset:</strong> Trung bình của tất
+              cả các object.
+              <div class="math">
+                $$\text{Consistency} = \frac{1}{m} \sum_{i=1}^{m}
+                \text{Consistency}(O_i)$$
+              </div>
+            </li>
+          </ul>
+
+          <p><strong>Kết quả:</strong></p>
+          <ul>
+            <li>Consistency theo Object</li>
+            <li>Consistency theo toàn bộ dataset</li>
+          </ul>
+        </div>
+
+        <!-- Timeliness -->
+        <div class="quality-card">
+          <h3>3. Timeliness</h3>
+          <p>
+            <strong>Định nghĩa:</strong> Tính kịp thời
+            (<strong>Timeliness</strong>) là độ trễ thời gian giữa thời gian sự
+            kiện thực tế và sự kiện được ghi lại trong hệ thống để sẵn sàng sử
+            dụng. <strong>Tính kịp thời</strong> của dữ liệu đề cập đến việc dữ
+            liệu có phản ánh chính xác trạng thái hiện tại hay không, hay dữ
+            liệu bị lỗi thời.
+          </p>
+
+          <p><strong>Công thức:</strong></p>
+          <ul>
+            <li>
+              <strong>Timeliness theo Object:</strong> Đo lường mức độ dữ liệu
+              có sẵn đúng thời điểm cần thiết để sử dụng.
+
+              <div class="math">
+                $$\text{Timeliness}(O) = \max\left(0, 1 - \frac{\text{Current
+                time} - \text{Event time}}{\text{Acceptable time delay}} \right)
+                \times 100\%$$
+              </div>
+
+              Trong đó:
+              <ul>
+                <li>
+                  <p>
+                    <strong>Event time:</strong> thời điểm thực tế xảy ra sự
+                    kiện
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <strong>Current time:</strong> thời điểm hiện tại hoặc thời
+                    điểm truy cập
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <strong>Acceptable time delay:</strong> ngưỡng trễ thời gian
+                    có thể chấp nhận được
+                  </p>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Timeliness toàn bộ dataset:</strong> Trung bình của tất cả
+              các object.
+              <div class="math">
+                $$\text{Timeliness} = \frac{1}{m} \sum_{i=1}^{m}
+                \text{Timeliness}(O_i)$$
+              </div>
+            </li>
+          </ul>
+
+          <p><strong>Kết quả:</strong></p>
+          <ul>
+            <li>Timeliness theo Object</li>
+            <li>Timeliness theo toàn bộ dataset</li>
+          </ul>
+        </div>
+
+        <h2>🌿 Soft Dimensions</h2>
+        <div class="quality-card">
+          <h3>1. Validity</h3>
+          <p>
+            Khả năng người dùng hiểu và giải thích dữ liệu một cách dễ dàng.
+          </p>
+        </div>
+        <div class="quality-card">
+          <h3>2. Relevance</h3>
+          <p>
+            Mức độ phù hợp của dữ liệu với mục tiêu phân tích hoặc mô hình dự
+            đoán.
+          </p>
+        </div>
+        <div class="quality-card">
+          <h3>3. Uniqueness</h3>
+          <p>
+            Khả năng truy cập và sử dụng dữ liệu một cách thuận tiện và hiệu
+            quả.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Đảm bảo MathJax sẽ render lại khi trang đã tải
+        if (window.MathJax) {
+          window.MathJax.typeset();
+        }
+      });
+    </script>
+    <script src="script-analytics.js"></script>
+  </body>
+</html>
